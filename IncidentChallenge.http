@@ -1,0 +1,26 @@
+@host = http://localhost:5100
+
+### Health
+GET {{host}}/health/ready
+
+### Métricas
+GET {{host}}/api/diagnostics/metrics
+
+### Missão 1: busca
+GET {{host}}/api/incidents/orders/search?customerId=4589
+
+### Missão 2: página profunda
+GET {{host}}/api/incidents/orders?page=8000&pageSize=50
+
+### Missão 3: relatório
+GET {{host}}/api/incidents/reports/status-summary?take=250000
+
+### Missão 4: checkout lento
+POST {{host}}/api/incidents/checkout?mode=slow
+
+### Missão 4: checkout com erro
+POST {{host}}/api/incidents/checkout?mode=error
+
+### Missão 5: log insuficiente
+POST {{host}}/api/incidents/logs/payment-failure
+
